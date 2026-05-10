@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ロドスト固定募集ダッシュボード</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero">
+        <div class="hero__topline">
+          <div>
+            <p class="eyebrow">Lodestone x Structured Extraction</p>
+            <h1>ロドスト固定募集ダッシュボード</h1>
+            <p class="lede">
+              Lodestone の募集日記を巡回し、記事本文から募集条件を抽出して一覧表示します。
+            </p>
+          </div>
+          <button id="themeToggleButton" class="theme-toggle" type="button" aria-label="テーマ切替">
+            ダークモード
+          </button>
+        </div>
+        <div class="hero__actions">
+          <button id="refreshButton" class="action">更新</button>
+          <button id="cancelRefreshButton" class="secondary-action" disabled>中止</button>
+          <span id="statusChip" class="chip">未取得</span>
+          <span id="loadedCountChip" class="count-chip">読み込み完了数：- / 100</span>
+        </div>
+      </section>
+
+      <section class="summary">
+        <div class="summary__card">
+          <span class="summary__label">記事数</span>
+          <strong id="countValue">0</strong>
+        </div>
+        <div class="summary__card">
+          <span class="summary__label">最終更新</span>
+          <strong id="generatedAtValue">-</strong>
+        </div>
+      </section>
+
+      <section class="chart-panel">
+        <div class="chart-panel__header">
+          <div>
+            <h2>募集ロール統計</h2>
+            <p>現在の一覧から、募集されているロール数をカテゴリ別に集計します。</p>
+          </div>
+        </div>
+        <div id="roleChart" class="role-chart" aria-label="募集ロール棒グラフ"></div>
+      </section>
+
+      <section id="warningBox" class="warnings hidden"></section>
+
+      <section class="table-panel">
+        <div class="table-panel__header">
+          <div>
+            <h2>募集記事一覧</h2>
+            <p>行をクリックすると元の Lodestone 日記ページへ移動します。</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>投稿日</th>
+                <th>コンテンツ</th>
+                <th>踏破目標</th>
+                <th>周回数</th>
+                <th>活動時間/日</th>
+                <th>活動日数/週</th>
+                <th>募集中ロール</th>
+                <th>記事</th>
+              </tr>
+            </thead>
+            <tbody id="recruitmentBody">
+              <tr>
+                <td colspan="8" class="empty">データを読み込み中です。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <script src="./app.js" defer></script>
+  </body>
+</html>
